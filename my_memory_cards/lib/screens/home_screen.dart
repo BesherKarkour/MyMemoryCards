@@ -2,10 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/deck.dart';
+import '../providers/credits_provider.dart';
 import '../providers/providers.dart';
+import '../providers/upload_providers.dart';
 import '../widgets/progress_ring.dart';
+import 'credit_store_screen.dart';
 import 'deck_screen.dart';
+import 'quote_screen.dart';
 import 'settings_screen.dart';
+
+const _maxUploadBytes = 50 * 1024 * 1024;
+const _supportedExtensions = {'pdf', 'epub', 'docx'};
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -17,6 +24,7 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('MyMemoryCards'),
         actions: [
+          const _CreditBadge(),
           IconButton(
             icon: const Icon(Icons.settings),
             tooltip: 'Settings',
@@ -34,6 +42,72 @@ class HomeScreen extends ConsumerWidget {
           children: [for (final deck in decks) _DeckTile(deck: deck)],
         ),
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        icon: const Icon(Icons.add),
+        label: const Text('Add book'),
+        onPressed: () => _addBook(context, ref),
+      ),
+    );
+  }
+
+  Future<void> _addBook(BuildContext context, WidgetRef ref) async {
+    final picked = await ref.read(filePickerProvider)();
+    if (picked == null || !context.mounted) return;
+
+    // Re-validate in Dart: the picker's filter is advisory (Android SAF can
+    // ignore it). Extension-only by design in the mock slice; the real
+    // pipeline validates by magic bytes (plan D4).
+    final name = picked.fileName;
+    final extension =
+        name.contains('.') ? name.split('.').last.toLowerCase() : '';
+    if (!_supportedExtensions.contains(extension)) {
+      return _showRejection(
+          context, 'Only PDF, EPUB and DOCX files are supported.');
+    }
+    if (picked.sizeBytes > _maxUploadBytes) {
+      return _showRejection(
+          context, "Files larger than 50 MB aren't supported.");
+    }
+
+    final rejection = ref.read(uploadFlowProvider.notifier).start(picked);
+    if (!context.mounted) return;
+    if (rejection != null) {
+      return _showRejection(context, rejection.reason);
+    }
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => const QuoteScreen()),
+    );
+  }
+
+  void _showRejection(BuildContext context, String reason) {
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Can't add this book"),
+        content: Text(reason),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CreditBadge extends ConsumerWidget {
+  const _CreditBadge();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final credits = ref.watch(creditsProvider);
+    return TextButton.icon(
+      onPressed: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const CreditStoreScreen()),
+      ),
+      icon: const Icon(Icons.toll),
+      label: Text('$credits'),
     );
   }
 }

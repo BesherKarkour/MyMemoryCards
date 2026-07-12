@@ -75,4 +75,27 @@ void main() {
 
     expect(prefs.getString('cardDesign'), 'moonlight');
   });
+
+  testWidgets('settings screen changes the default translation language',
+      (tester) async {
+    tester.view.physicalSize = const Size(800, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final prefs = await _prefs();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: const MaterialApp(home: SettingsScreen()),
+      ),
+    );
+
+    expect(find.text('Translation language'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('defaultTargetLanguage')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Turkish').last);
+    await tester.pumpAndSettle();
+
+    expect(prefs.getString('defaultTargetLanguage'), 'tr');
+  });
 }

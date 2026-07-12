@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../models/language.dart';
 import '../providers/settings_providers.dart';
 import '../theme/card_designs.dart';
 import '../widgets/design_card.dart';
@@ -11,12 +12,42 @@ class SettingsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selected = ref.watch(cardDesignProvider);
+    final targetLanguage = ref.watch(defaultTargetLanguageProvider);
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          Text('Translation language', style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(
+            'New books are translated into this language by default. '
+            'Existing decks keep their language pair.',
+            style: theme.textTheme.bodySmall
+                ?.copyWith(color: theme.colorScheme.outline),
+          ),
+          const SizedBox(height: 12),
+          DropdownButtonFormField<AppLanguage>(
+            key: const Key('defaultTargetLanguage'),
+            initialValue: targetLanguage,
+            decoration: const InputDecoration(border: OutlineInputBorder()),
+            items: [
+              for (final language in AppLanguage.values)
+                DropdownMenuItem(
+                  value: language,
+                  child: Text(language.displayName),
+                ),
+            ],
+            onChanged: (language) {
+              if (language != null) {
+                ref
+                    .read(defaultTargetLanguageProvider.notifier)
+                    .select(language);
+              }
+            },
+          ),
+          const SizedBox(height: 24),
           Text('Card design', style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(

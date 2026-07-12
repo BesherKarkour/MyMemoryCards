@@ -22,6 +22,12 @@ class DecksNotifier extends AsyncNotifier<List<Deck>> {
     await repo.setCardStatus(deckId, cardId, status);
     state = AsyncData(await repo.loadDecks());
   }
+
+  Future<void> addDeck(Deck deck) async {
+    final repo = ref.read(deckRepositoryProvider);
+    await repo.addDeck(deck);
+    state = AsyncData(await repo.loadDecks());
+  }
 }
 
 /// `chapterId == null` studies the whole book, walking chapters in order.

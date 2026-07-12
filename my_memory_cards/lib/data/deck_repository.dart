@@ -7,6 +7,8 @@ import '../models/deck.dart';
 abstract class DeckRepository {
   Future<List<Deck>> loadDecks();
 
+  Future<void> addDeck(Deck deck);
+
   Future<void> setCardStatus(String deckId, String cardId, CardStatus status);
 }
 
@@ -33,6 +35,11 @@ class MockDeckRepository implements DeckRepository {
 
   @override
   Future<List<Deck>> loadDecks() => _ensureLoaded();
+
+  @override
+  Future<void> addDeck(Deck deck) async {
+    _decks = [...await _ensureLoaded(), deck];
+  }
 
   @override
   Future<void> setCardStatus(

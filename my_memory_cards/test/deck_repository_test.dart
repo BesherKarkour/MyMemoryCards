@@ -32,5 +32,32 @@ void main() {
       expect(reloaded.chapters.first.knownCount, 1);
       expect(reloaded.knownCount, 1);
     });
+
+    test('addDeck appends a deck alongside the bundled one', () async {
+      final repo = MockDeckRepository();
+      await repo.addDeck(_deck('deck-new'));
+
+      final decks = await repo.loadDecks();
+      expect(decks, hasLength(2));
+      expect(decks.last.id, 'deck-new');
+    });
+
+    test('addDeck works on a pre-seeded repository', () async {
+      final repo = MockDeckRepository.withDecks([_deck('deck-a')]);
+      await repo.addDeck(_deck('deck-b'));
+
+      final decks = await repo.loadDecks();
+      expect(decks.map((d) => d.id), ['deck-a', 'deck-b']);
+    });
   });
 }
+
+Deck _deck(String id) => Deck(
+      id: id,
+      title: 'Test Deck',
+      sourceLanguage: 'es',
+      targetLanguage: 'de',
+      isRTLSource: false,
+      normalizedPages: 10,
+      chapters: const [],
+    );
