@@ -1,0 +1,347 @@
+{
+  "decks": [
+    {
+      "id": "deck-alice-en-de",
+      "title": "Alice's Adventures in Wonderland",
+      "sourceLanguage": "en",
+      "targetLanguage": "de",
+      "isRTLSource": false,
+      "normalizedPages": 96,
+      "chapters": [
+        {
+          "id": "ch-1",
+          "index": 0,
+          "title": "Down the Rabbit-Hole",
+          "cards": [
+            {
+              "id": "c-1-01",
+              "word": "bank",
+              "lemma": "bank",
+              "pos": "noun",
+              "difficulty": 3,
+              "translation": "das Ufer",
+              "definition": "flaches Land am Rand eines Flusses oder Sees",
+              "sentence": "Alice was beginning to get very tired of sitting by her sister on the bank, and of having nothing to do.",
+              "sentenceTranslation": "Alice begann es sehr leid zu werden, neben ihrer Schwester am Ufer zu sitzen und nichts zu tun zu haben.",
+              "status": "new",
+              "order": 0
+            },
+            {
+              "id": "c-1-02",
+              "word": "daisy-chain",
+              "lemma": "daisy-chain",
+              "pos": "noun",
+              "difficulty": 4,
+              "translation": "die Gänseblümchenkette",
+              "definition": "eine Kette aus zusammengebundenen Gänseblümchen",
+              "sentence": "She was considering whether the pleasure of making a daisy-chain would be worth the trouble of getting up and picking the daisies.",
+              "sentenceTranslation": "Sie überlegte, ob das Vergnügen, eine Gänseblümchenkette zu flechten, die Mühe wert wäre, aufzustehen und die Blumen zu pflücken.",
+              "status": "new",
+              "order": 1
+            },
+            {
+              "id": "c-1-03",
+              "word": "remarkable",
+              "lemma": "remarkable",
+              "pos": "adjective",
+              "difficulty": 3,
+              "translation": "bemerkenswert",
+              "definition": "ungewöhnlich und deshalb Aufmerksamkeit erregend",
+              "sentence": "There was nothing so very remarkable in that, nor did Alice think it so very much out of the way.",
+              "sentenceTranslation": "Daran war nichts besonders Bemerkenswertes, und Alice fand es auch nicht sehr ungewöhnlich.",
+              "status": "new",
+              "order": 2
+            },
+            {
+              "id": "c-1-04",
+              "word": "curiosity",
+              "lemma": "curiosity",
+              "pos": "noun",
+              "difficulty": 3,
+              "translation": "die Neugier",
+              "definition": "der starke Wunsch, etwas zu erfahren oder zu entdecken",
+              "sentence": "Burning with curiosity, she ran across the field after it, and fortunately was just in time to see it pop down a large rabbit-hole.",
+              "sentenceTranslation": "Vor Neugier brennend lief sie ihm über das Feld nach und kam gerade rechtzeitig, um zu sehen, wie es in ein großes Kaninchenloch schlüpfte.",
+              "status": "new",
+              "order": 3
+            },
+            {
+              "id": "c-1-05",
+              "word": "consider",
+              "lemma": "consider",
+              "pos": "verb",
+              "difficulty": 2,
+              "translation": "bedenken",
+              "definition": "über etwas sorgfältig nachdenken",
+              "sentence": "In another moment down went Alice after it, never once considering how in the world she was to get out again.",
+              "sentenceTranslation": "Im nächsten Augenblick folgte Alice ihm hinunter, ohne auch nur einmal zu bedenken, wie sie jemals wieder herauskommen sollte.",
+              "status": "new",
+              "order": 4
+            },
+            {
+              "id": "c-1-06",
+              "word": "shelf",
+              "lemma": "shelf",
+              "pos": "noun",
+              "difficulty": 2,
+              "translation": "das Regal",
+              "definition": "ein Brett an der Wand, auf dem Dinge stehen",
+              "sentence": "She took down a jar from one of the shelves as she passed.",
+              "sentenceTranslation": "Im Vorbeifallen nahm sie ein Glas von einem der Regale herunter.",
+              "status": "new",
+              "order": 5
+            },
+            {
+              "id": "c-1-07",
+              "word": "disappointment",
+              "lemma": "disappointment",
+              "pos": "noun",
+              "difficulty": 3,
+              "translation": "die Enttäuschung",
+              "definition": "das Gefühl, wenn eine Hoffnung nicht erfüllt wird",
+              "sentence": "It was labelled ORANGE MARMALADE, but to her great disappointment it was empty.",
+              "sentenceTranslation": "Es trug die Aufschrift ORANGENMARMELADE, doch zu ihrer großen Enttäuschung war es leer.",
+              "status": "new",
+              "order": 6
+            },
+            {
+              "id": "c-1-08",
+              "word": "fall",
+              "lemma": "fall",
+              "pos": "noun",
+              "difficulty": 1,
+              "translation": "der Sturz",
+              "definition": "die Bewegung nach unten, wenn etwas fällt",
+              "sentence": "Down, down, down — would the fall never come to an end?",
+              "sentenceTranslation": "Hinunter, hinunter, hinunter — würde der Sturz denn nie ein Ende nehmen?",
+              "status": "new",
+              "order": 7
+            }
+          ]
+        },
+        {
+          "id": "ch-2",
+          "index": 1,
+          "title": "The Pool of Tears",
+          "cards": [
+            {
+              "id": "c-2-01",
+              "word": "pool",
+              "lemma": "pool",
+              "pos": "noun",
+              "difficulty": 2,
+              "translation": "die Lache",
+              "definition": "eine kleine Fläche von Flüssigkeit auf dem Boden",
+              "sentence": "She went on crying until there was a large pool all round her, about four inches deep.",
+              "sentenceTranslation": "Sie weinte weiter, bis rings um sie eine große Lache stand, etwa zehn Zentimeter tief.",
+              "status": "new",
+              "order": 0
+            },
+            {
+              "id": "c-2-02",
+              "word": "fan",
+              "lemma": "fan",
+              "pos": "noun",
+              "difficulty": 3,
+              "translation": "der Fächer",
+              "definition": "ein Gegenstand, mit dem man sich Luft zuwedelt",
+              "sentence": "The Rabbit came near, splendidly dressed, with a pair of white kid gloves in one hand and a large fan in the other.",
+              "sentenceTranslation": "Das Kaninchen kam näher, prächtig gekleidet, mit einem Paar weißer Glacéhandschuhe in der einen Hand und einem großen Fächer in der anderen.",
+              "status": "new",
+              "order": 1
+            },
+            {
+              "id": "c-2-03",
+              "word": "glove",
+              "lemma": "glove",
+              "pos": "noun",
+              "difficulty": 2,
+              "translation": "der Handschuh",
+              "definition": "Kleidungsstück, das die Hand bedeckt",
+              "sentence": "Why, there can hardly be room for you, and no room at all for any lesson-books and gloves!",
+              "sentenceTranslation": "Da ist ja kaum Platz für dich und überhaupt kein Platz für Schulbücher und Handschuhe!",
+              "status": "new",
+              "order": 2
+            },
+            {
+              "id": "c-2-04",
+              "word": "timid",
+              "lemma": "timid",
+              "pos": "adjective",
+              "difficulty": 4,
+              "translation": "schüchtern",
+              "definition": "ängstlich und ohne Selbstvertrauen",
+              "sentence": "So she began again in a soft, timid voice, hoping the Mouse would not be offended.",
+              "sentenceTranslation": "Also begann sie noch einmal mit sanfter, schüchterner Stimme und hoffte, die Maus nicht zu kränken.",
+              "status": "new",
+              "order": 3
+            },
+            {
+              "id": "c-2-05",
+              "word": "offended",
+              "lemma": "offend",
+              "pos": "verb",
+              "difficulty": 3,
+              "translation": "beleidigt",
+              "definition": "verletzt oder gekränkt durch Worte oder Taten",
+              "sentence": "I quite forgot you did not like cats — we will not talk about her any more, if you are offended.",
+              "sentenceTranslation": "Ich habe ganz vergessen, dass du Katzen nicht magst — wir reden nicht mehr über sie, wenn du beleidigt bist.",
+              "status": "new",
+              "order": 4
+            },
+            {
+              "id": "c-2-06",
+              "word": "swim",
+              "lemma": "swim",
+              "pos": "verb",
+              "difficulty": 1,
+              "translation": "schwimmen",
+              "definition": "sich im Wasser fortbewegen",
+              "sentence": "The whole place around her became alive with the birds and animals that had fallen in and were swimming about.",
+              "sentenceTranslation": "Alles um sie herum wurde lebendig von Vögeln und Tieren, die hineingefallen waren und umherschwammen.",
+              "status": "new",
+              "order": 5
+            },
+            {
+              "id": "c-2-07",
+              "word": "salt water",
+              "lemma": "salt water",
+              "pos": "noun",
+              "difficulty": 2,
+              "translation": "das Salzwasser",
+              "definition": "Wasser, das Salz enthält, wie im Meer",
+              "sentence": "However, she soon made out that she was in the pool of tears which she had wept when she was nine feet high.",
+              "sentenceTranslation": "Bald aber begriff sie, dass sie in der Tränenlache schwamm, die sie geweint hatte, als sie fast drei Meter groß war.",
+              "status": "new",
+              "order": 6
+            },
+            {
+              "id": "c-2-08",
+              "word": "queer",
+              "lemma": "queer",
+              "pos": "adjective",
+              "difficulty": 4,
+              "translation": "seltsam",
+              "definition": "merkwürdig oder ungewöhnlich (veraltet)",
+              "sentence": "Everything is so queer down here that I dare say it can talk; at any rate, there is no harm in trying.",
+              "sentenceTranslation": "Hier unten ist alles so seltsam, dass sie wohl sprechen kann; jedenfalls schadet ein Versuch nicht.",
+              "status": "new",
+              "order": 7
+            }
+          ]
+        },
+        {
+          "id": "ch-3",
+          "index": 2,
+          "title": "A Caucus-Race and a Long Tale",
+          "cards": [
+            {
+              "id": "c-3-01",
+              "word": "race",
+              "lemma": "race",
+              "pos": "noun",
+              "difficulty": 1,
+              "translation": "das Wettrennen",
+              "definition": "ein Wettkampf, bei dem der Schnellste gewinnt",
+              "sentence": "What I was going to say was that the best thing to get us dry would be a Caucus-race.",
+              "sentenceTranslation": "Was ich sagen wollte: Das Beste, um uns zu trocknen, wäre ein Caucus-Rennen.",
+              "status": "new",
+              "order": 0
+            },
+            {
+              "id": "c-3-02",
+              "word": "dry",
+              "lemma": "dry",
+              "pos": "adjective",
+              "difficulty": 1,
+              "translation": "trocken",
+              "definition": "ohne Wasser oder Feuchtigkeit",
+              "sentence": "They were indeed a queer-looking party that assembled on the bank, all dripping wet and longing to be dry.",
+              "sentenceTranslation": "Es war wirklich eine seltsame Gesellschaft, die sich am Ufer versammelte — alle tropfnass und voller Sehnsucht, trocken zu werden.",
+              "status": "new",
+              "order": 1
+            },
+            {
+              "id": "c-3-03",
+              "word": "thimble",
+              "lemma": "thimble",
+              "pos": "noun",
+              "difficulty": 5,
+              "translation": "der Fingerhut",
+              "definition": "eine kleine Kappe zum Schutz des Fingers beim Nähen",
+              "sentence": "Alice had no idea what to do, and in despair she put her hand in her pocket and pulled out a thimble.",
+              "sentenceTranslation": "Alice wusste nicht, was sie tun sollte, und zog verzweifelt einen Fingerhut aus ihrer Tasche.",
+              "status": "new",
+              "order": 2
+            },
+            {
+              "id": "c-3-04",
+              "word": "prize",
+              "lemma": "prize",
+              "pos": "noun",
+              "difficulty": 2,
+              "translation": "der Preis",
+              "definition": "eine Belohnung für den Gewinner eines Wettbewerbs",
+              "sentence": "At last the Dodo said, everybody has won, and all must have prizes.",
+              "sentenceTranslation": "Schließlich sagte der Dodo: Alle haben gewonnen, und alle müssen Preise bekommen.",
+              "status": "new",
+              "order": 3
+            },
+            {
+              "id": "c-3-05",
+              "word": "advisable",
+              "lemma": "advisable",
+              "pos": "adjective",
+              "difficulty": 5,
+              "translation": "ratsam",
+              "definition": "klug oder vernünftig zu tun",
+              "sentence": "It is advisable to proceed at once to the more energetic remedies, said the Dodo in an offended tone.",
+              "sentenceTranslation": "Es ist ratsam, sofort zu den wirksameren Mitteln überzugehen, sagte der Dodo in beleidigtem Ton.",
+              "status": "new",
+              "order": 4
+            },
+            {
+              "id": "c-3-06",
+              "word": "tale",
+              "lemma": "tale",
+              "pos": "noun",
+              "difficulty": 3,
+              "translation": "die Geschichte",
+              "definition": "eine erzählte Geschichte, oft erfunden",
+              "sentence": "Mine is a long and a sad tale, said the Mouse, turning to Alice and sighing.",
+              "sentenceTranslation": "Meine Geschichte ist lang und traurig, sagte die Maus, wandte sich Alice zu und seufzte.",
+              "status": "new",
+              "order": 5
+            },
+            {
+              "id": "c-3-07",
+              "word": "knot",
+              "lemma": "knot",
+              "pos": "noun",
+              "difficulty": 3,
+              "translation": "der Knoten",
+              "definition": "eine feste Verschlingung in einer Schnur oder einem Faden",
+              "sentence": "You had got to the fifth bend, I think — I had not, said the Mouse; a knot!",
+              "sentenceTranslation": "Du warst bei der fünften Biegung, glaube ich — war ich nicht, sagte die Maus; ein Knoten!",
+              "status": "new",
+              "order": 6
+            },
+            {
+              "id": "c-3-08",
+              "word": "solemnly",
+              "lemma": "solemn",
+              "pos": "adverb",
+              "difficulty": 4,
+              "translation": "feierlich",
+              "definition": "ernst und würdevoll",
+              "sentence": "Then they all crowded round her once more, while the Dodo solemnly presented the thimble.",
+              "sentenceTranslation": "Dann drängten sich alle noch einmal um sie, während der Dodo feierlich den Fingerhut überreichte.",
+              "status": "new",
+              "order": 7
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
