@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/fake_book_analyzer.dart';
@@ -21,6 +24,8 @@ final uploadFlowProvider =
     NotifierProvider<UploadFlowNotifier, UploadJob?>(UploadFlowNotifier.new);
 
 class UploadFlowNotifier extends Notifier<UploadJob?> {
+  static const _paidJobKey = 'paidJob';
+
   String? _readyDeckId;
 
   /// Deck created by the last completed run, for "Open deck" on the
@@ -33,7 +38,20 @@ class UploadFlowNotifier extends Notifier<UploadJob?> {
   }
 
   @override
-  UploadJob? build() => null;
+  UploadJob? build() => _restorePaidJob();
+
+  /// A book that was paid for but not delivered before the app closed. The
+  /// home screen resumes it on launch.
+  UploadJob? _restorePaidJob() {
+    final raw = ref.watch(sharedPreferencesProvider).getString(_paidJobKey);
+    if (raw == null) return null;
+    try {
+      return UploadJob.paidFromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (error) {
+      debugPrint('Ignoring unreadable paid job: $error');
+      return null;
+    }
+  }
 
   /// Analyze the picked file (plan §5.1 step 3, pre-payment). Returns the
   /// rejection to show, or null when the job moved to `quoted`.
@@ -84,9 +102,18 @@ class UploadFlowNotifier extends Notifier<UploadJob?> {
     if (job == null || job.status != JobStatus.quoted || languagesConflict) {
       return false;
     }
+    if (ref.read(creditsProvider) < job.quotedCredits) return false;
+    // Saved before charging, so that closing the app at any point after the
+    // charge still leaves a job to resume.
+    await ref
+        .read(sharedPreferencesProvider)
+        .setString(_paidJobKey, jsonEncode(job.toJson()));
     final paid =
         await ref.read(creditsProvider.notifier).spend(job.quotedCredits);
-    if (!paid) return false;
+    if (!paid) {
+      await ref.read(sharedPreferencesProvider).remove(_paidJobKey);
+      return false;
+    }
     state = job.copyWith(status: JobStatus.paid);
     return true;
   }
@@ -120,15 +147,22 @@ class UploadFlowNotifier extends Notifier<UploadJob?> {
     if (!await step(JobStatus.filtering)) return;
     if (state?.id != job.id) return;
 
-    final deckId = 'deck-${DateTime.now().millisecondsSinceEpoch}';
-    await ref
-        .read(decksProvider.notifier)
-        .addDeck(generateFakeDeck(state!, deckId: deckId));
+    // Derived from the job, so a resumed job cannot deliver its deck twice.
+    final deckId = 'deck-${job.id}';
+    final decks = await ref.read(decksProvider.future);
+    if (!decks.any((deck) => deck.id == deckId)) {
+      await ref
+          .read(decksProvider.notifier)
+          .addDeck(generateFakeDeck(job, deckId: deckId));
+    }
+    await ref.read(sharedPreferencesProvider).remove(_paidJobKey);
     if (state?.id != job.id) return;
     _readyDeckId = deckId;
     state = state!.copyWith(status: JobStatus.ready);
   }
 
+  /// Clears the job from the screen. One that is paid but not yet delivered
+  /// stays saved, and resumes on the next launch.
   void reset() {
     state = null;
   }

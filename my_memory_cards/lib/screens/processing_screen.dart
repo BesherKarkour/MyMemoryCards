@@ -7,7 +7,8 @@ import 'deck_screen.dart';
 
 /// Simulated pipeline progress (plan §10.5). In the real product the job
 /// runs server-side and survives the app (plan P2); here the mock run is
-/// shielded from back-navigation until it finishes.
+/// shielded from back-navigation until it finishes, and starts over on the
+/// next launch if the app is closed.
 class ProcessingScreen extends ConsumerStatefulWidget {
   const ProcessingScreen({super.key});
 

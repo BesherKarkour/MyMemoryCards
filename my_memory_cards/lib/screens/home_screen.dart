@@ -2,23 +2,42 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/deck.dart';
+import '../models/upload_job.dart';
 import '../providers/credits_provider.dart';
 import '../providers/providers.dart';
 import '../providers/upload_providers.dart';
 import '../widgets/progress_ring.dart';
 import 'credit_store_screen.dart';
 import 'deck_screen.dart';
+import 'processing_screen.dart';
 import 'quote_screen.dart';
 import 'settings_screen.dart';
 
 const _maxUploadBytes = 50 * 1024 * 1024;
 const _supportedExtensions = {'pdf', 'epub', 'docx'};
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  @override
+  void initState() {
+    super.initState();
+    // Finish a paid book that the app was closed on.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (ref.read(uploadFlowProvider)?.status != JobStatus.paid) return;
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => const ProcessingScreen()),
+      );
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final decks = ref.watch(decksProvider);
     return Scaffold(
       appBar: AppBar(

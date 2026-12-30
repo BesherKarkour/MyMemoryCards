@@ -152,4 +152,70 @@ void main() {
     expect(container.read(uploadFlowProvider), isNull);
     expect(await container.read(decksProvider.future), isEmpty);
   });
+
+  group('closing the app after paying', () {
+    /// A second launch on the same storage and decks.
+    Future<ProviderContainer> relaunch(ProviderContainer previous) async {
+      final container = ProviderContainer(overrides: [
+        sharedPreferencesProvider
+            .overrideWithValue(previous.read(sharedPreferencesProvider)),
+        deckRepositoryProvider
+            .overrideWithValue(previous.read(deckRepositoryProvider)),
+      ]);
+      addTearDown(container.dispose);
+      return container;
+    }
+
+    test('resumes the book without charging again, then forgets it', () async {
+      final first = await _container({'defaultTargetLanguage': 'de'});
+      final notifier = first.read(uploadFlowProvider.notifier)..start(_book);
+      await notifier.confirm();
+      final paidJob = first.read(uploadFlowProvider)!;
+      // Interrupted midway through the pipeline.
+      final running = notifier.runProcessing(unit: Duration.zero);
+      notifier.reset();
+      await running;
+
+      final second = await relaunch(first);
+      final restored = second.read(uploadFlowProvider)!;
+      expect(restored.status, JobStatus.paid);
+      expect(restored.toJson(), paidJob.toJson());
+      await second
+          .read(uploadFlowProvider.notifier)
+          .runProcessing(unit: Duration.zero);
+
+      expect(second.read(creditsProvider), 4);
+      final decks = await second.read(decksProvider.future);
+      expect(decks.map((d) => d.title), ['Mi Libro Favorito']);
+
+      expect((await relaunch(second)).read(uploadFlowProvider), isNull);
+    });
+
+    test('does not add the deck twice if it was already saved', () async {
+      final first = await _container({'defaultTargetLanguage': 'de'});
+      final notifier = first.read(uploadFlowProvider.notifier)..start(_book);
+      await notifier.confirm();
+      final prefs = first.read(sharedPreferencesProvider);
+      final saved = prefs.getString('paidJob')!;
+      await notifier.runProcessing(unit: Duration.zero);
+      // Closed after the deck was saved but before the job was cleared.
+      await prefs.setString('paidJob', saved);
+
+      final second = await relaunch(first);
+      await second
+          .read(uploadFlowProvider.notifier)
+          .runProcessing(unit: Duration.zero);
+
+      expect(await second.read(decksProvider.future), hasLength(1));
+    });
+
+    test('an unpaid quote is not resumed', () async {
+      final first = await _container(
+          {'creditBalance': 0, 'defaultTargetLanguage': 'de'});
+      final notifier = first.read(uploadFlowProvider.notifier)..start(_book);
+      expect(await notifier.confirm(), isFalse);
+
+      expect((await relaunch(first)).read(uploadFlowProvider), isNull);
+    });
+  });
 }
