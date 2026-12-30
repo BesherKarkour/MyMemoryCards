@@ -38,6 +38,31 @@ class UploadJob {
     this.rejectionReason,
   });
 
+  /// Restores a job saved by [toJson], ready to be processed from the start.
+  factory UploadJob.paidFromJson(Map<String, dynamic> json) => UploadJob(
+        id: json['id'] as String,
+        fileName: json['fileName'] as String,
+        sizeBytes: json['sizeBytes'] as int,
+        title: json['title'] as String,
+        sourceLanguage: AppLanguage.fromCode(json['sourceLanguage'] as String)!,
+        targetLanguage: AppLanguage.fromCode(json['targetLanguage'] as String)!,
+        normalizedPages: json['normalizedPages'] as int,
+        chapterTitles: (json['chapterTitles'] as List).cast<String>(),
+        status: JobStatus.paid,
+      );
+
+  /// Pipeline progress is left out: an interrupted job starts over.
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'fileName': fileName,
+        'sizeBytes': sizeBytes,
+        'title': title,
+        'sourceLanguage': sourceLanguage.code,
+        'targetLanguage': targetLanguage.code,
+        'normalizedPages': normalizedPages,
+        'chapterTitles': chapterTitles,
+      };
+
   final String id;
   final String fileName;
   final int sizeBytes;

@@ -68,6 +68,21 @@ class Flashcard {
   final CardStatus status;
   final int order;
 
+  /// Chapter fields are omitted: [Chapter.fromJson] supplies them.
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'word': word,
+        'lemma': lemma,
+        'pos': pos,
+        'difficulty': difficulty,
+        'translation': translation,
+        'definition': definition,
+        'sentence': sentence,
+        'sentenceTranslation': sentenceTranslation,
+        'status': status.wireName,
+        'order': order,
+      };
+
   Flashcard copyWith({CardStatus? status}) => Flashcard(
         id: id,
         chapterId: chapterId,
@@ -116,6 +131,13 @@ class Chapter {
   final String title;
   final List<Flashcard> cards;
 
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'index': index,
+        'title': title,
+        'cards': [for (final card in cards) card.toJson()],
+      };
+
   int get cardCount => cards.length;
 
   int get knownCount =>
@@ -159,6 +181,16 @@ class Deck {
   final int normalizedPages;
   final List<Chapter> chapters;
 
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'sourceLanguage': sourceLanguage,
+        'targetLanguage': targetLanguage,
+        'isRTLSource': isRTLSource,
+        'normalizedPages': normalizedPages,
+        'chapters': [for (final chapter in chapters) chapter.toJson()],
+      };
+
   int get cardCount =>
       chapters.fold(0, (sum, chapter) => sum + chapter.cardCount);
 
@@ -174,4 +206,14 @@ class Deck {
         normalizedPages: normalizedPages,
         chapters: chapters ?? this.chapters,
       );
+
+  /// This deck with the given cards' statuses replaced, keyed by card id.
+  Deck withCardStatuses(Map<String, CardStatus> statuses) =>
+      copyWith(chapters: [
+        for (final chapter in chapters)
+          chapter.copyWith(cards: [
+            for (final card in chapter.cards)
+              card.copyWith(status: statuses[card.id]),
+          ]),
+      ]);
 }

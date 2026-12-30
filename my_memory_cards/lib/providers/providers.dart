@@ -1,10 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/deck_repository.dart';
+import '../data/local_deck_repository.dart';
 import '../models/deck.dart';
+import 'settings_providers.dart';
 
-final deckRepositoryProvider =
-    Provider<DeckRepository>((ref) => MockDeckRepository());
+final deckRepositoryProvider = Provider<DeckRepository>(
+    (ref) => LocalDeckRepository(ref.watch(sharedPreferencesProvider)));
 
 final decksProvider =
     AsyncNotifierProvider<DecksNotifier, List<Deck>>(DecksNotifier.new);

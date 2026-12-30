@@ -20,7 +20,7 @@ void main() {
 
   testWidgets('mock upload flow end to end on the real app', (tester) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('creditBalance'); // fresh 5-credit balance
+    await prefs.clear(); // no saved decks, fresh 5-credit balance
     await prefs.setString('defaultTargetLanguage', 'de');
 
     await tester.pumpWidget(

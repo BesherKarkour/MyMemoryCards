@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -196,5 +198,38 @@ void main() {
 
     expect(find.text('Add book'), findsOneWidget);
     expect(find.byType(AlertDialog), findsNothing);
+  });
+
+  testWidgets('a paid book left unfinished resumes on launch', (tester) async {
+    final job = UploadJob(
+      id: 'job-1',
+      fileName: _bookName,
+      sizeBytes: 400000,
+      title: 'Mi Libro Favorito',
+      sourceLanguage: _detected,
+      targetLanguage: _target,
+      normalizedPages: 8,
+      chapterTitles: const ['Full book'],
+      status: JobStatus.paid,
+    );
+    SharedPreferences.setMockInitialValues(
+        {'creditBalance': 4, 'paidJob': jsonEncode(job.toJson())});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          deckRepositoryProvider
+              .overrideWithValue(MockDeckRepository.withDecks([])),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: const MyMemoryCardsApp(),
+      ),
+    );
+    await _pumpThroughProcessing(tester);
+
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mi Libro Favorito'), findsOneWidget);
+    expect(find.text('4'), findsOneWidget); // not charged again
   });
 }

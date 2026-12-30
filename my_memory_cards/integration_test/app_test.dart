@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:my_memory_cards/main.dart' as app;
 import 'package:my_memory_cards/widgets/flip_card.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Drives the real app (real bundled sample deck) through the core study
 /// loop: home → deck → chapter → flip → swipe-known ×8 → summary → progress.
@@ -10,6 +11,8 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets('full study loop on the bundled sample deck', (tester) async {
+    // Decks and progress persist, so start from a fresh install state.
+    await (await SharedPreferences.getInstance()).clear();
     await app.main();
     await tester.pumpAndSettle();
 
